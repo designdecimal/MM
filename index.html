@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Good Morning, Madamji 🪻</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blush:#e9def7;
+    --cream:#f8f4fc;
+    --rose:#b497d6;
+    --coral:#9b6fcb;
+    --deep-plum:#372048;
+    --gold:#e6c875;
+    --sun:#c9b6e8;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html,body{
+    height:100%;
+    overflow-x:hidden;
+    font-family:'Cormorant Garamond', serif;
+    background: linear-gradient(180deg, #cbb3e8 0%, #e2d3f2 35%, var(--cream) 100%);
+    color: var(--deep-plum);
+  }
+
+  body{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+  }
+
+  /* ---------- Sunrise ---------- */
+  #sunrise-wrap{
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    z-index:0;
+    pointer-events:none;
+  }
+
+  #sun{
+    position:absolute;
+    left:50%;
+    bottom:-220px;
+    width:340px;
+    height:340px;
+    margin-left:-170px;
+    border-radius:50%;
+    background: radial-gradient(circle at 35% 30%, #f6eeff, var(--sun) 45%, var(--coral) 100%);
+    box-shadow: 0 0 90px 40px rgba(155,111,203,0.45);
+    transition: bottom 1.4s cubic-bezier(.22,1,.36,1), box-shadow 1.4s ease;
+  }
+
+  .sun-ray{
+    position:absolute;
+    left:50%;
+    bottom:-220px;
+    width:2px;
+    height:0;
+    background:linear-gradient(to top, rgba(230,200,117,0.45), transparent);
+    transform-origin:bottom center;
+    transition: bottom 1.4s cubic-bezier(.22,1,.36,1), height 1.4s ease;
+  }
+
+  /* ---------- Floating petals ---------- */
+  .petal{
+    position:fixed;
+    top:-40px;
+    font-size:22px;
+    z-index:1;
+    pointer-events:none;
+    animation-name: fall;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    opacity:0.85;
+    filter: drop-shadow(0 2px 3px rgba(155,111,203,0.25));
+  }
+
+  @keyframes fall{
+    0%{ transform: translateY(-5vh) translateX(0) rotate(0deg); }
+    50%{ transform: translateY(50vh) translateX(30px) rotate(180deg); }
+    100%{ transform: translateY(105vh) translateX(-20px) rotate(360deg); }
+  }
+
+  /* ---------- Card ---------- */
+  .stage{
+    position:relative;
+    z-index:2;
+    width:min(560px, 90vw);
+    padding: 56px 40px 44px;
+    text-align:center;
+    background: rgba(255,255,255,0.55);
+    border-radius: 28px;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255,255,255,0.8);
+    box-shadow:
+      0 30px 60px -20px rgba(155,111,203,0.35),
+      0 0 0 1px rgba(255,255,255,0.4) inset;
+    animation: rise-in 1.2s cubic-bezier(.22,1,.36,1) both;
+  }
+
+  @keyframes rise-in{
+    from{ opacity:0; transform: translateY(40px) scale(0.96); }
+    to{ opacity:1; transform: translateY(0) scale(1); }
+  }
+
+  .eyebrow{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-weight:500;
+    letter-spacing:0.35em;
+    text-transform:uppercase;
+    font-size:12.5px;
+    color: var(--coral);
+    margin-bottom:14px;
+  }
+
+  h1{
+    font-family:'Great Vibes', cursive;
+    font-weight:400;
+    font-size: clamp(48px, 9vw, 76px);
+    line-height:1.1;
+    color: var(--coral);
+    text-shadow: 0 2px 18px rgba(155,111,203,0.35);
+    margin-bottom:6px;
+  }
+
+  h1 span{
+    display:block;
+    font-size: 0.62em;
+    color: var(--deep-plum);
+  }
+
+  .divider{
+    width:70px;
+    height:2px;
+    margin: 18px auto 22px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    position:relative;
+  }
+  .divider::before{
+    content:'✦';
+    position:absolute;
+    left:50%; top:50%;
+    transform: translate(-50%,-50%);
+    color: var(--gold);
+    font-size:14px;
+    background: transparent;
+  }
+
+  #message{
+    min-height: 130px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding: 0 6px;
+  }
+
+  #message p{
+    font-size: clamp(19px, 3.4vw, 24px);
+    font-weight:500;
+    line-height:1.55;
+    color: var(--deep-plum);
+  }
+
+  .msg-enter{
+    animation: msg-in 0.6s cubic-bezier(.22,1,.36,1) both;
+  }
+  @keyframes msg-in{
+    from{ opacity:0; transform: translateY(14px); filter: blur(4px); }
+    to{ opacity:1; transform: translateY(0); filter: blur(0); }
+  }
+  .msg-exit{
+    animation: msg-out 0.35s ease both;
+  }
+  @keyframes msg-out{
+    from{ opacity:1; transform: translateY(0); }
+    to{ opacity:0; transform: translateY(-10px); }
+  }
+
+  /* Dots progress */
+  #dots{
+    display:flex;
+    justify-content:center;
+    gap:8px;
+    margin: 26px 0 30px;
+  }
+  .dot{
+    width:8px; height:8px;
+    border-radius:50%;
+    background: rgba(155,111,203,0.25);
+    transition: all .35s ease;
+  }
+  .dot.active{
+    background: var(--coral);
+    transform: scale(1.3);
+    box-shadow: 0 0 10px rgba(155,111,203,0.6);
+  }
+  .dot.done{
+    background: var(--gold);
+  }
+
+  /* Button */
+  #nextBtn{
+    position:relative;
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-weight:600;
+    font-size:18px;
+    letter-spacing:0.04em;
+    color:#fff;
+    background: linear-gradient(135deg, var(--coral), var(--rose));
+    border:none;
+    padding: 14px 40px;
+    border-radius: 999px;
+    cursor:pointer;
+    box-shadow: 0 12px 24px -8px rgba(155,111,203,0.6);
+    transition: transform .25s ease, box-shadow .25s ease;
+    overflow:hidden;
+  }
+  #nextBtn::after{
+    content:'';
+    position:absolute;
+    inset:0;
+    background: linear-gradient(120deg, transparent, rgba(255,255,255,0.5), transparent);
+    transform: translateX(-120%);
+    transition: transform .6s ease;
+  }
+  #nextBtn:hover{
+    transform: translateY(-3px);
+    box-shadow: 0 18px 30px -8px rgba(155,111,203,0.7);
+  }
+  #nextBtn:hover::after{ transform: translateX(120%); }
+  #nextBtn:active{ transform: translateY(0) scale(0.97); }
+
+  #nextBtn:disabled{
+    opacity:0;
+    pointer-events:none;
+  }
+
+  .signature{
+    margin-top:26px;
+    font-style:italic;
+    font-size:15px;
+    color: rgba(74,37,69,0.55);
+    letter-spacing:0.02em;
+  }
+
+  .final-note{
+    display:none;
+  }
+  .final-note.show{
+    display:block;
+    animation: msg-in .7s ease both;
+  }
+
+  .heart-burst{
+    position:fixed;
+    z-index:5;
+    pointer-events:none;
+    font-size:20px;
+    animation: burst 1s ease-out forwards;
+  }
+  @keyframes burst{
+    0%{ transform: translateY(0) scale(0.6); opacity:1; }
+    100%{ transform: translateY(-120px) scale(1.3); opacity:0; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+  }
+</style>
+</head>
+<body>
+
+<div id="sunrise-wrap">
+  <div id="sun"></div>
+</div>
+
+<div class="stage">
+  <div class="eyebrow">Princessss</div>
+  <h1>Good Morning<span>Madamji</span></h1>
+  <div class="divider"></div>
+
+  <div id="message"><p class="msg-enter"></p></div>
+
+  <div id="dots"></div>
+
+  <button id="nextBtn">Next ✦</button>
+
+  <p class="signature final-note" id="finalNote">— with warmth,breakfast ki babe? 🪻</p>
+</div>
+
+<script>
+  const messages = [
+    "Preety, Madamji — Cute weather for sweet madam ji.",
+    "tabiyat kaisa hain ??",
+    "whatsapp pr text krlo sweetheart",
+    "lunch krna hain aapko, babeeee",
+    "Goodmorning sweetheart darling"
+  ];
+
+  let index = 0;
+  const messageEl = document.getElementById('message');
+  const nextBtn = document.getElementById('nextBtn');
+  const dotsWrap = document.getElementById('dots');
+  const sun = document.getElementById('sun');
+  const finalNote = document.getElementById('finalNote');
+
+  // build dots
+  messages.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'dot';
+    dotsWrap.appendChild(d);
+  });
+
+  function updateDots(){
+    [...dotsWrap.children].forEach((d, i) => {
+      d.classList.toggle('active', i === index);
+      d.classList.toggle('done', i < index);
+    });
+  }
+
+  function updateSun(){
+    const progress = index / (messages.length - 1); // 0 -> 1
+    const bottom = -220 + progress * 480; // rises up
+    sun.style.bottom = bottom + 'px';
+  }
+
+  function showMessage(i, animate){
+    const p = document.createElement('p');
+    p.textContent = messages[i];
+    p.className = animate ? 'msg-enter' : '';
+    messageEl.innerHTML = '';
+    messageEl.appendChild(p);
+  }
+
+  function burstHearts(){
+    const hearts = ['🪻','💜','✨','🌙'];
+    for(let k=0;k<5;k++){
+      const h = document.createElement('div');
+      h.className = 'heart-burst';
+      h.textContent = hearts[Math.floor(Math.random()*hearts.length)];
+      const rect = nextBtn.getBoundingClientRect();
+      h.style.left = (rect.left + rect.width/2 + (Math.random()*60-30)) + 'px';
+      h.style.top = rect.top + 'px';
+      document.body.appendChild(h);
+      setTimeout(()=>h.remove(), 1000);
+    }
+  }
+
+  nextBtn.addEventListener('click', () => {
+    burstHearts();
+    const current = messageEl.querySelector('p');
+    current.classList.remove('msg-enter');
+    current.classList.add('msg-exit');
+
+    setTimeout(() => {
+      if(index < messages.length - 1){
+        index++;
+        showMessage(index, true);
+        updateDots();
+        updateSun();
+        if(index === messages.length - 1){
+          nextBtn.textContent = 'That\'s all, Madamji 🪻';
+          setTimeout(()=>{
+            nextBtn.disabled = true;
+            finalNote.classList.add('show');
+          }, 900);
+        }
+      }
+    }, 320);
+  });
+
+  // init
+  showMessage(0, false);
+  updateDots();
+  updateSun();
+
+  // floating petals
+  const petalEmojis = ['🪻','✨','💜','🌙'];
+  function spawnPetal(){
+    const p = document.createElement('div');
+    p.className = 'petal';
+    p.textContent = petalEmojis[Math.floor(Math.random()*petalEmojis.length)];
+    p.style.left = Math.random()*100 + 'vw';
+    const duration = 8 + Math.random()*7;
+    p.style.animationDuration = duration + 's';
+    p.style.fontSize = (16 + Math.random()*14) + 'px';
+    document.body.appendChild(p);
+    setTimeout(()=>p.remove(), duration*1000 + 200);
+  }
+  for(let i=0;i<6;i++){ setTimeout(spawnPetal, i*600); }
+  setInterval(spawnPetal, 1400);
+
+  // sun rays
+  const wrap = document.getElementById('sunrise-wrap');
+  for(let i=0;i<14;i++){
+    const ray = document.createElement('div');
+    ray.className = 'sun-ray';
+    const angle = -70 + i*(140/13);
+    ray.style.transform = `rotate(${angle}deg)`;
+    ray.style.left = '50%';
+    wrap.appendChild(ray);
+    setTimeout(()=>{
+      ray.style.height = (120 + Math.random()*80) + 'px';
+    }, 300 + i*40);
+  }
+  function updateRays(){
+    const rays = document.querySelectorAll('.sun-ray');
+    const progress = index / (messages.length - 1);
+    const bottom = -220 + progress * 480;
+    rays.forEach(r => r.style.bottom = bottom + 'px');
+  }
+  const origUpdateSun = updateSun;
+  updateSun = function(){ origUpdateSun(); updateRays(); };
+  updateRays();
+</script>
+
+</body>
+</html>
